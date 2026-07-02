@@ -1,11 +1,11 @@
-import React, { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import EditTodo from "./EditTodo";
 const ListTodos = () => {
   const [todos, setTodos] = useState([]);
 
   const deleteTodo = async (id) => {
     try {
-      const deleteTodo = await fetch(`http://localhost:3000/todos/${id}`, {
+      await fetch(`http://localhost:3000/todos/${id}`, {
         method: "DELETE",
       });
 
@@ -28,6 +28,7 @@ const ListTodos = () => {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line
     getTodos();
   }, []);
 

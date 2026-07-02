@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from "react";
+import { Fragment, useState } from "react";
 
 const EditTodo = ({ todo }) => {
   const [description, setDescription] = useState(todo.description);
@@ -9,7 +9,7 @@ const EditTodo = ({ todo }) => {
     e.preventDefault();
     try {
       const body = { description };
-      const response = await fetch(
+      await fetch(
         `http://localhost:3000/todos/${todo.todo_id}`,
         {
           method: "PUT",
@@ -45,6 +45,7 @@ const EditTodo = ({ todo }) => {
       >
         <div class="modal-dialog">
           <div class="modal-content">
+            
             <div class="modal-header">
               <h4 class="modal-title">Edit Todo</h4>
               <button
