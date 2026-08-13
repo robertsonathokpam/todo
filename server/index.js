@@ -28,8 +28,8 @@ app.post("/todos",async(req,res)=>{
 
 app.get("/todos", async (req, res) => {
   try {
-    const allTodos = await pool.query("SELECT * FROM todo");
-    res.json(allTodos.rows);
+    const allTodos = await pool.query("SELECT * FROM todo");//this is the query to get all the todos from the database
+    res.json(allTodos.rows);//this is the response to the frontend in the form of JSON which we can use in the frontend
   } catch (err) {
     console.error(err.message);
   }
@@ -44,7 +44,8 @@ app.get("/todos/:id", async (req, res) => {
       id
     ]);
 
-    res.json(todo.rows[0]);
+    res.json(todo.rows[0]);//in simple language, the purpose of this is to get a specific todo from the database and return it as a response in the form of JSON in the res which we can use in the frontend.
+    //todo means the specific todo that we want to get from the database and return it 
   } catch (err) {
     console.error(err.message);
   }
@@ -54,14 +55,14 @@ app.get("/todos/:id", async (req, res) => {
 
 app.put("/todos/:id", async (req, res) => {
   try {
-    const { id } = req.params;
-    const { description } = req.body;
+    const { id } = req.params;//this is the id of the todo that we want to update
+    const { description } = req.body;//this is the new description that we want to update the todo with
     await pool.query(
       "UPDATE todo SET description = $1 WHERE todo_id = $2",
       [description, id]
-    );
+    );//this is the query to update the todo in the database
 
-    res.json("Todo was updated!");
+    res.json("Todo was updated!");//this is the response to the frontend in the form of JSON which we can use in the frontend
   } catch (err) {
     console.error(err.message);
   }
